@@ -7,7 +7,8 @@ if [[ -o interactive && -n $KITTY_PID ]] && (( $+commands[fastfetch] )); then
   _ff_lock="${XDG_RUNTIME_DIR:-/tmp}/.fastfetch-kitty-$KITTY_PID"
   if [[ ! -e $_ff_lock ]]; then
     : > "$_ff_lock"
-    hyfetch -b fastfetch --args="--pipe false" | tte --canvas-width 0 --canvas-height -1 --anchor-canvas nw --anchor-text nw --existing-color-handling dynamic laseretch --etch-pattern row_bottom_to_top --etch-speed 5
+    hyfetch -C .config/hyfetch.json
+    # | tte --canvas-width 0 --canvas-height -1 --anchor-canvas nw --anchor-text nw --existing-color-handling dynamic laseretch --etch-pattern row_bottom_to_top --etch-speed 5
   fi
   unset _ff_lock
 fi
@@ -92,6 +93,10 @@ _have kitten   && alias sshk='kitten ssh'
 _have nvim     && alias vim='nvim'
 _have kcmshell6 && alias mime='kcmshell6 kcm_filetypes'
 alias clr='clear'
+
+# fastfetch / hyfetch minimal
+alias mf='fastfetch -c minimal'
+alias mhf='hyfetch -C ~/.config/hyfetch/hyfetch-enby-small.jsonc'
 
 # --- Functions -----------------------------------------------------------------
 # y: yazi that cd's into the folder you were in when you quit with q (Q quits without cd)

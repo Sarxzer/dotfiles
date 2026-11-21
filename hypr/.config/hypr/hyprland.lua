@@ -6,9 +6,7 @@
 -- Refer to the wiki for more information.
 -- https://wiki.hypr.land/Configuring/Start/
 
-
 ---@diagnostic disable: undefined-global
-
 
 -- Per-machine settings live in ~/.config/hypr/local.lua (gitignored, optional).
 -- It returns a table whose keys replace the defaults below:
@@ -16,25 +14,27 @@
 -- It can also hold `late = function() ... end`, which runs at the very end of
 -- this file, so it can call hl.* to add or override things.
 local L = {
-    kb_layout = "us", kb_variant = "",   -- defaults (laptop)
-    monitors  = {
-        { output = "eDP-1",    mode = "preferred", position = "auto", scale = "1" },
-        { output = "HDMI-A-1", mode = "preferred", position = "auto", scale = "1" },
-    },
-    autostart = {},
+	kb_layout = "us",
+	kb_variant = "", -- defaults (laptop)
+	monitors = {
+		{ output = "eDP-1", mode = "preferred", position = "auto", scale = "1" },
+		{ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = "1" },
+	},
+	autostart = {},
 }
 
 local local_err
 do
-    local ok, over = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/local.lua")
-    if ok and type(over) == "table" then
-        for k, v in pairs(over) do L[k] = v end
-    elseif not ok and not tostring(over):find("cannot open", 1, true) then
-        -- the file exists but is broken: say so once the session has started
-        local_err = tostring(over)
-    end
+	local ok, over = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/local.lua")
+	if ok and type(over) == "table" then
+		for k, v in pairs(over) do
+			L[k] = v
+		end
+	elseif not ok and not tostring(over):find("cannot open", 1, true) then
+		-- the file exists but is broken: say so once the session has started
+		local_err = tostring(over)
+	end
 end
-
 
 ------------------
 ---- MONITORS ----
@@ -43,37 +43,36 @@ end
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 -- The list comes from L.monitors (defaults above, replaced by local.lua).
 for _, m in ipairs(L.monitors) do
-    hl.monitor(m)
+	hl.monitor(m)
 end
-
 
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal    = "kitty"
+local terminal = "kitty"
 local fileManager = "dolphin"
-
 
 -------------------
 ---- AUTOSTART ----
 -------------------
 
-hl.on("hyprland.start", function ()
-    hl.exec_cmd("noctalia")
-    hl.exec_cmd("/usr/lib/pam_kwallet_init")
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
-    hl.exec_cmd("wl-paste --watch cliphist store")
+hl.on("hyprland.start", function()
+	hl.exec_cmd("noctalia")
+	hl.exec_cmd("/usr/lib/pam_kwallet_init")
+	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+	hl.exec_cmd("wl-paste --watch cliphist store")
 
-    -- machine-specific extras from local.lua
-    for _, cmd in ipairs(L.autostart) do hl.exec_cmd(cmd) end
+	-- machine-specific extras from local.lua
+	for _, cmd in ipairs(L.autostart) do
+		hl.exec_cmd(cmd)
+	end
 
-    if local_err then
-        hl.exec_cmd("notify-send -u critical 'hypr local.lua is broken' '" .. local_err:gsub("'", "") .. "'")
-    end
+	if local_err then
+		hl.exec_cmd("notify-send -u critical 'hypr local.lua is broken' '" .. local_err:gsub("'", "") .. "'")
+	end
 end)
-
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -89,96 +88,96 @@ hl.env("GTK_USE_PORTAL", "1")
 -----------------------
 
 hl.config({
-    general = {
-        gaps_in  = 5,
-        gaps_out = 20,
+	general = {
+		gaps_in = 5,
+		gaps_out = 20,
 
-        border_size = 2,
+		border_size = 2,
 
-        col = {
-            -- VoidViolet purple (was the default cyan/green gradient)
--- active_border   = { colors = {"rgba(a855f7ee)", "rgba(7c3aedee)"}, angle = 45 },
---           inactive_border = "rgba(2e2742aa)",
-        },
+		col = {
+			-- VoidViolet purple (was the default cyan/green gradient)
+			-- active_border   = { colors = {"rgba(a855f7ee)", "rgba(7c3aedee)"}, angle = 45 },
+			--           inactive_border = "rgba(2e2742aa)",
+		},
 
-        resize_on_border = false,
-        allow_tearing = false,
-        layout = "dwindle",
-    },
+		resize_on_border = false,
+		allow_tearing = false,
+		layout = "dwindle",
+	},
 
-    decoration = {
-        rounding       = 0,
-        rounding_power = 2,
+	decoration = {
+		rounding = 0,
+		rounding_power = 2,
 
-        active_opacity   = 1.0,
-        inactive_opacity = 1.0,
+		active_opacity = 1.0,
+		inactive_opacity = 1.0,
 
-        shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
-        },
+		shadow = {
+			enabled = true,
+			range = 4,
+			render_power = 3,
+			color = 0xee1a1a1a,
+		},
 
-        blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
-        },
-    },
+		blur = {
+			enabled = true,
+			size = 3,
+			passes = 1,
+			vibrancy = 0.1696,
+		},
+	},
 
-    animations = {
-        enabled = true,
-    },
+	animations = {
+		enabled = true,
+	},
 })
 
 -- Default curves and animations
-hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
-hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
-hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
-hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
+hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
+hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
+hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
+hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
+hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 
-hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, dampening = 24.21279333 })
+hl.curve("easy", { type = "spring", mass = 1, stiffness = 238.1191, dampening = 24.21279333 })
 
-hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
+hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
+hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows", enabled = true, speed = 4.79, spring = "easy" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 4.1, spring = "easy", style = "popin 87%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
+hl.animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
+hl.animation({ leaf = "layers", enabled = true, speed = 3.81, bezier = "easeOutQuint" })
+hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "fade" })
+hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
+hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
 
 -- Special workspaces (F12 dropdown) slide down from the top
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4, bezier = "easeOutQuint", style = "slidevert" })
 
 hl.config({
-    dwindle = {
-        preserve_split = true,
-    },
+	dwindle = {
+		preserve_split = true,
+	},
 })
 
 hl.config({
-    master = {
-        new_status = "master",
-    },
+	master = {
+		new_status = "master",
+	},
 })
 
 hl.config({
-    scrolling = {
-        fullscreen_on_one_column = true,
-    },
+	scrolling = {
+		fullscreen_on_one_column = true,
+	},
 })
 
 ----------------
@@ -186,47 +185,45 @@ hl.config({
 ----------------
 
 hl.config({
-    misc = {
-        force_default_wallpaper = -1,
-            disable_hyprland_logo   = false,
-    },
+	misc = {
+		force_default_wallpaper = -1,
+		disable_hyprland_logo = false,
+	},
 })
-
 
 ---------------
 ---- INPUT ----
 ---------------
 
 hl.config({
-    input = {
-        kb_layout  = L.kb_layout,
-        kb_variant = L.kb_variant,
-        kb_model   = "",
-        kb_options = "compose:rctrl",
-        kb_rules   = "",
+	input = {
+		kb_layout = L.kb_layout,
+		kb_variant = L.kb_variant,
+		kb_model = "",
+		kb_options = "compose:rctrl",
+		kb_rules = "",
 
-        follow_mouse = 1,
+		follow_mouse = 1,
 
-        sensitivity = 0,
+		sensitivity = 0,
 
-        touchpad = {
-            natural_scroll = false,
-        },
-    },
+		touchpad = {
+			natural_scroll = false,
+		},
+	},
 })
 
 hl.config({
-    cursor = {
-        no_hardware_cursors = 1,
-    },
+	cursor = {
+		no_hardware_cursors = 1,
+	},
 })
 
 hl.gesture({
-    fingers = 3,
-    direction = "horizontal",
-    action = "workspace"
+	fingers = 3,
+	direction = "horizontal",
+	action = "workspace",
 })
-
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -235,113 +232,134 @@ hl.gesture({
 local mainMod = "SUPER"
 local ipc = "noctalia msg "
 
-
 -- Noctalia
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
-hl.bind(mainMod .. " + S",     hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
-hl.bind("ALT + Tab",           hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
+hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
 
 -- Noctalia screenshots (Print key, plus Super+Shift combos for keyboards without one)
-hl.bind("Print",                       hl.dsp.exec_cmd(ipc .. "screenshot-region"))
-hl.bind("SHIFT + Print",               hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
-hl.bind(mainMod .. " + SHIFT + S",     hl.dsp.exec_cmd(ipc .. "screenshot-region"))
-hl.bind(mainMod .. " + SHIFT + F",     hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
+hl.bind("Print", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
 
 -- Dropdown terminal (special workspace)
 hl.bind(mainMod .. " + Q", hl.dsp.workspace.toggle_special("dropdown"))
 hl.workspace_rule({ workspace = "special:dropdown", on_created_empty = "kitty --class dropdown" })
 hl.window_rule({
-    match = { class = "dropdown" },
-    float = true,
-    size  = { 1400, 800 },
+	match = { class = "dropdown" },
+	float = true,
+	size = { 1400, 800 },
 })
 
 -- Apps launched from the dropdown terminal open on your normal workspace
 -- instead of getting trapped in the dropdown
 hl.on("window.open", function(w)
-local special = hl.get_active_special_workspace()
-    if special and special.special and w.class ~= "dropdown" then
-        hl.dispatch(hl.dsp.window.move({ window = w, workspace = hl.get_active_workspace(), follow = true }))
-    end
+	local special = hl.get_active_special_workspace()
+	if special and special.special and w.class ~= "dropdown" then
+		hl.dispatch(hl.dsp.window.move({ window = w, workspace = hl.get_active_workspace(), follow = true }))
+	end
 end)
 
 -- Hide everything: jump to an empty workspace, and back
-hl.bind(mainMod .. " + D",         hl.dsp.focus({ workspace = "empty" }))
+hl.bind(mainMod .. " + D", hl.dsp.focus({ workspace = "empty" }))
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.focus({ workspace = "previous" }))
 
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
 hl.define_submap("resize", function()
-    hl.bind("left",  hl.dsp.window.resize({ x = -20, y = 0,  relative = true }), { repeating = true })
-    hl.bind("right", hl.dsp.window.resize({ x = 20,  y = 0,  relative = true }), { repeating = true })
-    hl.bind("up",    hl.dsp.window.resize({ x = 0,  y = -20, relative = true }), { repeating = true })
-    hl.bind("down",  hl.dsp.window.resize({ x = 0,  y = 20,  relative = true }), { repeating = true })
-    hl.bind("Escape", hl.dsp.submap("reset"))
-    hl.bind("Return", hl.dsp.submap("reset"))
+	hl.bind("left", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
+	hl.bind("right", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
+	hl.bind("up", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
+	hl.bind("down", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
+	hl.bind("Escape", hl.dsp.submap("reset"))
+	hl.bind("Return", hl.dsp.submap("reset"))
 end)
 hl.bind(mainMod .. " + R", hl.dsp.submap("resize"))
 
 hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("kitty --class cheatsheet -e navi"))
 
 hl.window_rule({
-    name  = "cheatsheet",
-    match = { class = "cheatsheet" },
-    float = true,
-    pin = true,
-    size  = { 700, 650 },
+	name = "cheatsheet",
+	match = { class = "cheatsheet" },
+	float = true,
+	pin = true,
+	size = { 700, 650 },
 })
 
 -- Basics
 -- hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(
+	mainMod .. " + M",
+	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
+)
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 
 -- Move windows with mainMod + SHIFT + arrow keys
-hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.move({ direction = "left" }))
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
-hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
-hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
+hl.bind(mainMod .. " + SHIFT + up", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.move({ direction = "down" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
-    local key = i - 1   -- 0..9 → code:10 .. code:19
-    hl.bind(mainMod .. " + code:1" .. key,          hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + code:1" .. key,  hl.dsp.window.move({ workspace = i }))
+	local key = i - 1 -- 0..9 → code:10 .. code:19
+	hl.bind(mainMod .. " + code:1" .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + code:1" .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+hl.bind(
+	"XF86AudioRaiseVolume",
+	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioLowerVolume",
+	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioMute",
+	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioMicMute",
+	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+	{ locked = true, repeating = true }
+)
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
 -- Requires playerctl
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
+-- Special FN keys
+
+hl.bind("XF86Display", hl.dsp.exec_cmd("nwg-displays"))
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -349,70 +367,67 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 -- Noctalia settings window floats instead of tiling
 hl.window_rule({
-    match = { class = "dev.noctalia.Noctalia" },
-    float = true,
-    size  = { 1080, 920 },
+	match = { class = "dev.noctalia.Noctalia" },
+	float = true,
+	size = { 1080, 920 },
 })
-
 
 -- Blur for Noctalia's bar, panels, dock and notifications
 hl.layer_rule({
-    name  = "noctalia",
-    match = { namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" },
-                no_anim      = true,
-                ignore_alpha = 0.5,
-                blur         = true,
-                blur_popups  = true,
+	name = "noctalia",
+	match = { namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" },
+	no_anim = true,
+	ignore_alpha = 0.5,
+	blur = true,
+	blur_popups = true,
 })
 
 hl.window_rule({
-    -- Ignore maximize requests from all apps.
-    name  = "suppress-maximize-events",
-    match = { class = ".*" },
+	-- Ignore maximize requests from all apps.
+	name = "suppress-maximize-events",
+	match = { class = ".*" },
 
-    suppress_event = "maximize",
+	suppress_event = "maximize",
 })
 
 hl.window_rule({
-    -- Fix some dragging issues with XWayland
-    name  = "fix-xwayland-drags",
-    match = {
-        class      = "^$",
-        title      = "^$",
-        xwayland   = true,
-        float      = true,
-        fullscreen = false,
-        pin        = false,
-    },
+	-- Fix some dragging issues with XWayland
+	name = "fix-xwayland-drags",
+	match = {
+		class = "^$",
+		title = "^$",
+		xwayland = true,
+		float = true,
+		fullscreen = false,
+		pin = false,
+	},
 
-    no_focus = true,
+	no_focus = true,
 })
 
 hl.window_rule({
-    name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
+	name = "move-hyprland-run",
+	match = { class = "hyprland-run" },
 
-    move  = "20 monitor_h-120",
-    float = true,
+	move = "20 monitor_h-120",
+	float = true,
 })
 
 hl.window_rule({
-    name  = "pip",
-    match = { title = "Picture-in-Picture" },
-    float = true,
-    pin   = true,
+	name = "pip",
+	match = { title = "Picture-in-Picture" },
+	float = true,
+	pin = true,
 })
-
 
 hl.layer_rule({
-    name = "oneko-no-anim",
-    match = { namespace = "oneko" },
-    no_anim = true,
+	name = "oneko-no-anim",
+	match = { namespace = "oneko" },
+	no_anim = true,
 })
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
-
 
 ------------------------------
 ---- LOCAL HOOK (keep last) ----
@@ -420,6 +435,8 @@ require("noctalia").apply_theme()
 
 -- Runs last on purpose, so local.lua can add binds/rules or override what's above.
 if type(L.late) == "function" then
-    local ok, err = pcall(L.late)
-    if not ok then local_err = tostring(err) end
+	local ok, err = pcall(L.late)
+	if not ok then
+		local_err = tostring(err)
+	end
 end
