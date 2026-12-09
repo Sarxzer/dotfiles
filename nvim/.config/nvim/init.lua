@@ -14,8 +14,3 @@ local function cycle(cmd)
 end
 vim.keymap.set("n", "<S-l>", cycle("bnext"), { desc = "Next buffer" })
 vim.keymap.set("n", "<S-h>", cycle("bprevious"), { desc = "Previous buffer" })
-
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.softtabstop = 4
-vim.opt.expandtab = true

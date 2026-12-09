@@ -1,15 +1,18 @@
+; nvim — core keys + plugin reference (reference only: entries echo the keys, nothing is run)
+; Keys are written as Ctrl+/Space so navi doesn't read <leader> as a variable — Space is both leader and localleader
+
 # ============================== NEO-TREE ==============================
 
 % nvim, neo-tree, files
-# Toggle Neo-tree
-echo "<C-n>"
+# Focus the file tree — press again to jump back to your previous window
+echo "Ctrl+n"
 
 % nvim, neo-tree, files
 # Open Neo-tree
 echo ":Neotree"
 
 % nvim, neo-tree, files
-# Create a file
+# Create a file — end the name with / to make a directory
 echo "a"
 
 % nvim, neo-tree, files
@@ -41,7 +44,7 @@ echo "p"
 echo "x"
 
 % nvim, neo-tree, files
-# Copy path to clipboard
+# Mark for copying — then paste it elsewhere with p
 echo "y"
 
 % nvim, neo-tree, files
@@ -61,23 +64,23 @@ echo "q"
 
 % nvim, telescope, search
 # Find files
-echo "<C-p>"
+echo "Ctrl+p"
 
 % nvim, telescope, search
 # Search text across the project
-echo "<C-f>"
+echo "Ctrl+f"
 
 % nvim, telescope, search
 # Find open buffers
-echo "<leader>fb"
+echo ":Telescope buffers"
 
 % nvim, telescope, search
 # Find help tags
-echo "<leader>fh"
+echo ":Telescope help_tags"
 
 % nvim, telescope, search
 # Find recently opened files
-echo "<leader>fr"
+echo ":Telescope oldfiles"
 
 % nvim, telescope, search
 # Find commands
@@ -91,6 +94,54 @@ echo ":Telescope keymaps"
 # Search word under cursor
 echo ":Telescope grep_string"
 
+% nvim, telescope, search
+# Reopen the last picker with its query
+echo ":Telescope resume"
+
+% nvim, telescope, search
+# Fuzzy-search lines in the current buffer
+echo ":Telescope current_buffer_fuzzy_find"
+
+% nvim, telescope, git
+# Find git-tracked files
+echo ":Telescope git_files"
+
+% nvim, telescope, git
+# Browse changed files (git status)
+echo ":Telescope git_status"
+
+% nvim, telescope, git
+# Browse commits / branches
+echo ":Telescope git_commits  |  :Telescope git_branches"
+
+% nvim, telescope, lsp
+# Browse project diagnostics
+echo ":Telescope diagnostics"
+
+% nvim, telescope, lsp
+# Browse references of the symbol under the cursor
+echo ":Telescope lsp_references"
+
+% nvim, telescope, search
+# In a picker: move through results (also Up / Down)
+echo "Ctrl+n / Ctrl+p"
+
+% nvim, telescope, search
+# In a picker: open the result in a horizontal split / vertical split / new tab
+echo "Ctrl+x / Ctrl+v / Ctrl+t"
+
+% nvim, telescope, search
+# In a picker: scroll the preview up / down
+echo "Ctrl+u / Ctrl+d"
+
+% nvim, telescope, search
+# In a picker: send all results to the quickfix list
+echo "Ctrl+q"
+
+% nvim, telescope, search
+# In a picker: show its keymaps (insert mode / normal mode)
+echo "Ctrl+/  |  ?"
+
 
 # ============================== LUALINE ==============================
 
@@ -103,43 +154,43 @@ echo ":help lualine"
 
 % nvim, gitsigns, git
 # Go to next Git hunk
-echo "]c"
+echo ":Gitsigns nav_hunk next"
 
 % nvim, gitsigns, git
 # Go to previous Git hunk
-echo "[c"
+echo ":Gitsigns nav_hunk prev"
 
 % nvim, gitsigns, git
 # Preview current hunk
-echo "<leader>hp"
+echo ":Gitsigns preview_hunk"
 
 % nvim, gitsigns, git
-# Stage current hunk
-echo "<leader>hs"
+# Stage current hunk (run again to unstage)
+echo ":Gitsigns stage_hunk"
 
-% nvim, gitsigns, git
-# Reset current hunk
-echo "<leader>hr"
+% nvim, gitsigns, git, destructive
+# Reset current hunk — discards its changes
+echo ":Gitsigns reset_hunk"
 
 % nvim, gitsigns, git
 # Stage entire buffer
-echo "<leader>hS"
+echo ":Gitsigns stage_buffer"
+
+% nvim, gitsigns, git, destructive
+# Reset every hunk in the buffer — discards all unstaged changes in this file
+echo ":Gitsigns reset_buffer"
 
 % nvim, gitsigns, git
-# Undo stage of current hunk
-echo "<leader>hu"
-
-% nvim, gitsigns, git
-# Show full blame for current line
-echo "<leader>hb"
+# Show the blame popup for the current line
+echo ":Gitsigns blame_line"
 
 % nvim, gitsigns, git
 # Toggle current-line Git blame
-echo "<leader>tb"
+echo ":Gitsigns toggle_current_line_blame"
 
 % nvim, gitsigns, git
 # Show Git diff for current file
-echo "<leader>hd"
+echo ":Gitsigns diffthis"
 
 
 # ============================== BLINK.CMP ==============================
@@ -157,8 +208,8 @@ echo "Ctrl+N"
 echo "Ctrl+P"
 
 % nvim, blink, completion
-# Accept selected completion
-echo "Ctrl+Y"
+# Accept selected completion — super-tab preset, the same key jumps snippet placeholders
+echo "Tab"
 
 % nvim, blink, completion
 # Hide completion menu
@@ -208,23 +259,19 @@ echo ":Lazy clean"
 echo ":Lazy check"
 
 
-# ============================== TOKYO NIGHT ==============================
+# ============================== BASE16 / MATUGEN ==============================
 
 % nvim, theme, colors
-# Tokyo Night
-echo ":colorscheme tokyonight-night"
+# Reload the matugen palette in every running nvim — your SIGUSR1 handler in matugen.lua
+echo "pkill -USR1 -x nvim"
 
 % nvim, theme, colors
-# Tokyo Night Storm
-echo ":colorscheme tokyonight-storm"
+# Reapply the palette in this nvim after editing matugen.lua
+echo ':lua package.loaded["matugen"] = nil; require("matugen").setup()'
 
 % nvim, theme, colors
-# Tokyo Night Moon
-echo ":colorscheme tokyonight-moon"
-
-% nvim, theme, colors
-# Tokyo Night Day
-echo ":colorscheme tokyonight-day"
+# Show the highlight group under the cursor (for tweaking the theme)
+echo ":Inspect"
 
 
 # ============================== FILES, SAVE & QUIT ==============================

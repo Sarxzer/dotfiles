@@ -1,3 +1,6 @@
+; nvim extras — the plugins and commands that don't fit main.cheat (reference only: entries echo the keys)
+; Keys are written as Ctrl+/Space so navi doesn't read <leader> as a variable — Space is both leader and localleader
+
 % nvim, lazygit, git
 # Open LazyGit (keymap: Space g g)
 echo ':LazyGit'
@@ -73,3 +76,312 @@ echo ':Lazy profile'
 % nvim, lazy, plugins
 # Check lazy.nvim health
 echo ':Lazy health'
+
+
+# ============================== NEO-TREE (MORE) ==============================
+
+% nvim, neo-tree, files
+# Fuzzy-find inside the tree
+echo "/"
+
+% nvim, neo-tree, files
+# Set the selected folder as the tree root
+echo "."
+
+% nvim, neo-tree, files
+# Go up one folder
+echo "Backspace"
+
+% nvim, neo-tree, files
+# Open in a horizontal split / vertical split / new tab
+echo "S / s / t"
+
+% nvim, neo-tree, files
+# Refresh the tree
+echo "R"
+
+% nvim, neo-tree, files
+# Switch source: files / buffers / git status
+echo '< / >'
+
+% nvim, neo-tree, files
+# Open the buffers or git status view
+echo ":Neotree buffers  |  :Neotree git_status"
+
+% nvim, neo-tree, files
+# Floating Neo-tree
+echo ":Neotree float"
+
+
+# ============================== BUFFERLINE & BUFFERS ==============================
+
+% nvim, bufferline, buffers
+# Next / previous buffer tab (your Shift+l / Shift+h mappings in init.lua)
+echo "Shift+l / Shift+h"
+
+% nvim, bufferline, buffers
+# Pick a buffer tab by its letter
+echo ":BufferLinePick"
+
+% nvim, bufferline, buffers
+# Pick a buffer tab to close by its letter
+echo ":BufferLinePickClose"
+
+% nvim, bufferline, buffers
+# Close all other buffers
+echo ":BufferLineCloseOthers"
+
+% nvim, bufferline, buffers
+# Close the buffers to the left / right
+echo ":BufferLineCloseLeft  |  :BufferLineCloseRight"
+
+% nvim, bufferline, buffers
+# Move the current tab left / right
+echo ":BufferLineMovePrev  |  :BufferLineMoveNext"
+
+% nvim, bufferline, buffers
+# Pin / unpin the current buffer tab
+echo ":BufferLineTogglePin"
+
+% nvim, mini.bufremove, buffers
+# Close the buffer without closing its window
+echo "Space b d"
+
+
+# ============================== TERMINAL (TOGGLETERM) ==============================
+
+% nvim, toggleterm, terminal
+# Toggle the bottom terminal — Ctrl+` also works from inside it
+echo 'Space t  |  Ctrl+`'
+
+% nvim, toggleterm, terminal
+# Open a floating terminal
+echo ":ToggleTerm direction=float"
+
+% nvim, toggleterm, terminal
+# Open a vertical terminal
+echo ":ToggleTerm direction=vertical size=60"
+
+% nvim, toggleterm, terminal
+# Run a command in a terminal split
+echo ':TermExec cmd="<COMMAND>"'
+
+% nvim, toggleterm, terminal
+# Toggle every open terminal
+echo ":ToggleTermToggleAll"
+
+
+# ============================== PROBLEMS (TROUBLE) ==============================
+
+% nvim, trouble, diagnostics
+# Problems panel for the whole workspace
+echo "Space x x"
+
+% nvim, trouble, diagnostics
+# Problems of the current buffer only
+echo "Space x b"
+
+% nvim, trouble, diagnostics
+# Symbol outline of the current file
+echo "Space x s"
+
+% nvim, trouble, diagnostics
+# Show the quickfix / location list in Trouble
+echo ":Trouble qflist toggle  |  :Trouble loclist toggle"
+
+% nvim, trouble, diagnostics
+# LSP definitions / references panel
+echo ":Trouble lsp toggle"
+
+% nvim, trouble, diagnostics
+# Inside Trouble: show help / close
+echo "?  |  q"
+
+
+# ============================== SEARCH & REPLACE (GRUG-FAR) ==============================
+
+% nvim, grug-far, search
+# Project-wide search & replace — needs ripgrep
+echo "Space s R"
+
+% nvim, grug-far, search
+# Open the search & replace panel from the command line
+echo ":GrugFar"
+
+% nvim, grug-far, search
+# Inside GrugFar: apply all replacements
+echo "Space r"
+
+% nvim, grug-far, search
+# Inside GrugFar: send results to the quickfix list / close the panel
+echo "Space q  |  Space c"
+
+% nvim, grug-far, search
+# Inside GrugFar: show all its keymaps
+echo "g?"
+
+
+# ============================== SESSIONS (PERSISTENCE) ==============================
+
+% nvim, persistence, sessions
+# Restore the session of the current folder
+echo "Space q s"
+
+% nvim, persistence, sessions
+# Restore the last session, whatever the folder
+echo "Space q l"
+
+% nvim, persistence, sessions
+# Pick a session from a list
+echo ':lua require("persistence").select()'
+
+% nvim, persistence, sessions
+# Don't save a session for this nvim run
+echo ':lua require("persistence").stop()'
+
+
+# ============================== FORMAT & LINT (CONFORM, NVIM-LINT) ==============================
+
+% nvim, conform, format
+# Format the buffer or selection (it also runs on every save)
+echo "Space f"
+
+% nvim, conform, format
+# Show which formatters apply to this buffer
+echo ":ConformInfo"
+
+% nvim, conform, format
+# Save without formatting
+echo ":noautocmd w"
+
+% nvim, lint, diagnostics
+# Run the linters now (they auto-run on open and save)
+echo ':lua require("lint").try_lint()'
+
+
+# ============================== MASON & LSP ==============================
+
+% nvim, mason, lsp
+# Open the Mason UI (inside: i install, X uninstall, U update all, g? help)
+echo ":Mason"
+
+% nvim, mason, lsp
+# Install a server / formatter / linter by name
+echo ":MasonInstall <PACKAGE>"
+
+% nvim, mason, lsp
+# Refresh Mason's package registry
+echo ":MasonUpdate"
+
+% nvim, mason, lsp
+# Install / update everything in your ensure_installed list
+echo ":MasonToolsInstall  |  :MasonToolsUpdate"
+
+% nvim, mason, lsp
+# Open the Mason log
+echo ":MasonLog"
+
+% nvim, lsp, code
+# Restart the LSP servers of this buffer
+echo ":LspRestart"
+
+% nvim, lsp, code
+# Open the LSP log
+echo ":LspLog"
+
+% nvim, emmet, html
+# Expand an Emmet abbreviation in html/css — type it, then accept the completion with Tab
+echo 'ul>li*3  then  Tab'
+
+
+# ============================== TREESITTER ==============================
+
+% nvim, treesitter, syntax
+# Update all parsers
+echo ":TSUpdate"
+
+% nvim, treesitter, syntax
+# Install a parser
+echo ":TSInstall <LANGUAGE>"
+
+% nvim, treesitter, syntax
+# Show the syntax tree of the buffer
+echo ":InspectTree"
+
+% nvim, treesitter, syntax
+# Check treesitter health
+echo ":checkhealth nvim-treesitter"
+
+
+# ============================== LATEX (VIMTEX) ==============================
+
+% nvim, vimtex, latex
+# Start / stop continuous compilation (latexmk + XeLaTeX)
+echo ":VimtexCompile  (Space l l)"
+
+% nvim, vimtex, latex
+# Compile once, without watching
+echo ":VimtexCompileSS  (Space l s)"
+
+% nvim, vimtex, latex
+# Open the PDF in zathura
+echo ":VimtexView  (Space l v)"
+
+% nvim, vimtex, latex
+# Stop the compilation
+echo ":VimtexStop  (Space l k)"
+
+% nvim, vimtex, latex
+# Clean auxiliary files (.aux, .log...)
+echo ":VimtexClean  (Space l c)"
+
+% nvim, vimtex, latex
+# Show compile errors
+echo ":VimtexErrors  (Space l e)"
+
+% nvim, vimtex, latex
+# Show the compiler output
+echo ":VimtexCompileOutput  (Space l o)"
+
+% nvim, vimtex, latex
+# Open the table of contents
+echo ":VimtexTocOpen  (Space l t)"
+
+% nvim, vimtex, latex
+# Delete / change the surrounding environment
+echo "dse / cse"
+
+% nvim, vimtex, latex
+# Toggle a starred environment (equation <-> equation*)
+echo "tse"
+
+% nvim, vimtex, latex
+# Text objects: inside environment / math / command / delimiter
+echo 'vie / vi$ / vic / vid'
+
+
+# ============================== UI & TRACKING ==============================
+
+% nvim, which-key, help
+# Show every mapping under a prefix — press Space (or g, z...) and wait
+echo "Space, then wait"
+
+% nvim, which-key, help
+# Browse all keymaps in which-key
+echo ":WhichKey"
+
+% nvim, indent-blankline, ui
+# Toggle the indent guides
+echo ":IBLToggle"
+
+% nvim, indent-blankline, ui
+# Toggle the current-scope highlight
+echo ":IBLToggleScope"
+
+% nvim, wakatime, tracking
+# Show today's coding time
+echo ":WakaTimeToday"
+
+% nvim, wakatime, tracking
+# Set or change your WakaTime API key
+echo ":WakaTimeApiKey"
