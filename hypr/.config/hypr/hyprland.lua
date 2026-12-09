@@ -275,6 +275,7 @@ hl.define_submap("resize", function()
 	hl.bind("down", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
 	hl.bind("Escape", hl.dsp.submap("reset"))
 	hl.bind("Return", hl.dsp.submap("reset"))
+	hl.bind(mainMod .. " + R", hl.dsp.submap("reset"))
 end)
 hl.bind(mainMod .. " + R", hl.dsp.submap("resize"))
 
